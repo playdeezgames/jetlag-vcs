@@ -1,6 +1,6 @@
 # JetLag for the VCS
 
-[JetLag](https://github.com/playdeezgames/jetlag) on an Atari 2600: steer a jet between the blocks, grab coins, and bank them before you crash. Made to run in the [VCS Emulator](https://github.com/playdeezgames/vcs-emulator); not tried on real hardware.
+[JetLag](https://github.com/playdeezgames/jetlag) on an Atari 2600: steer a jet between the blocks, grab coins, and bank them before you crash. Made to run in the [VCS Emulator](https://github.com/playdeezgames/vcs-emulator). Also played on an Atari Flashback AR3080 (December 28, 2026); not tried on an original 2600.
 
 - **Joystick:** left and right turn. The button starts a run, and in a run it drops a bomb, which turns every block on the screen into a coin. Reset starts over.
 - **On screen:** the score, the coins you carry and the bombs you have left.
