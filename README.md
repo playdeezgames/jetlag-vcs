@@ -22,5 +22,5 @@ Needs the `vcs-emulator` and `jetlag` repos next to this one.
 
 ## Different from the original
 
-- No shop and no online scores: every run starts with three bombs. The high score and the bank last until the power goes off.
+- No shop and no online scores: every run starts with three bombs. The high score and the bank last until the power goes off (the web page saves the whole machine, so there they last).
 - Scores stop at 99,999 and coins at 99.

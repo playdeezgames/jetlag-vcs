@@ -25,12 +25,13 @@ between('<div class="row">\n  <label class="file">', '<details>', '''<div class=
   <button id="mute" aria-pressed="false">Mute</button>
   <button id="pause" aria-pressed="false">Pause</button>
   <button id="full">Full screen</button>
+  <button id="power">Start over</button>
   <a href="jetlag.a26" download>Download the cartridge</a>
 </div>
 <div hidden>
   <input type="file" id="file"><button id="select"></button><button id="bw"></button><button id="left"></button><button id="right"></button>
   <select id="controller"><option value="0"></option></select><select id="region"><option value="-1"></option></select>
-  <select id="mapper"></select><button id="blend" aria-pressed="false"></button><button id="power"></button>
+  <select id="mapper"></select><button id="blend" aria-pressed="false"></button>
 </div>
 <details open>''')
 between("<summary>Keys and files</summary>", "</details>", '''<summary>How to play</summary>
@@ -39,7 +40,8 @@ between("<summary>Keys and files</summary>", "</details>", '''<summary>How to pl
     <tr><th>Turn</th><td>Left and Right. A gamepad or a touch screen works too; the red button is Space.</td></tr>
     <tr><th>Start, or drop a bomb</th><td>Space. A bomb turns every block on the screen into a coin. You get three a run.</td></tr>
     <tr><th>Coins</th><td>Yellow. Fly through a green bank to keep them all; a crash banks half.</td></tr>
-    <tr><th>Along the top</th><td>Your score, your coins, your bombs. The high score and the bank last until the page closes.</td></tr>
+    <tr><th>Along the top</th><td>Your score, your coins, your bombs.</td></tr>
+    <tr><th>Saving</th><td>This browser keeps your place when the page closes. Start over wipes it, high score and bank too.</td></tr>
     <tr><th>Other keys</th><td>2 Reset, P pause, M mute, F full screen</td></tr>
   </table>
 </details>''')
@@ -58,6 +60,7 @@ rom = docs / "jetlag.a26"
 build = hashlib.sha1(b"".join((docs / f).read_bytes() for f in ("vcs.wasm", "odin.js", "jetlag.a26"))).hexdigest()[:10]
 page, n = re.subn(r'(odin\.js|vcs\.wasm)\?v=\w+', rf"\1?v={build}", page)
 assert n == 2, "the emulator's page has changed: its file links"
+swap("const SAVE = null;", f'const SAVE = {{ key: "vcs:jetlag", rom: "{hashlib.sha1(rom.read_bytes()).hexdigest()[:10]}" }};')
 between("  vcs = mem.exports;\n", "\n  requestAnimationFrame", f'''  vcs = mem.exports;
   return fetch("jetlag.a26?v={build}");
 }}).then((r) => {{
@@ -65,6 +68,7 @@ between("  vcs = mem.exports;\n", "\n  requestAnimationFrame", f'''  vcs = mem.e
   return r.arrayBuffer();
 }}).then((b) => {{
   insert(new Uint8Array(b), "JetLag");
+  restore();
   requestAnimationFrame''')
 swap('say("The emulator could not load.", true)', 'say("The game could not load. Try reloading the page.", true)')
 (docs / "index.html").write_text(page)
